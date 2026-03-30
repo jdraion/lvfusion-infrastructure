@@ -78,13 +78,13 @@ module "openai" {
   sku_name                      = "S0"
   custom_subdomain_name         = "${local.environment}-${local.subscription}-${local.location}-oai"
   public_network_access_enabled = false
-  workspace_id                  = var.workspace_id
-  subnet_id                     = var.subnet_id
+  workspace_id                  = module.law.resource_id
+  subnet_id                     = module.vnet.subnets["snet-private-endpoints"]
   lock                          = local.openai_lock
 
   private_dns_zone_group = {
     name                 = "default"
-    private_dns_zone_ids = var.private_dns_zone_ids
+    private_dns_zone_ids = [module.dns_openai.resource_id]
   }
 
   deployments = {

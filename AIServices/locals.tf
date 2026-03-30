@@ -1,5 +1,5 @@
 locals {
-  location            = "eastus"
+  location            = "westus2"
   environment         = "l"
   subscription        = "lvfusion"
   resource_group_name = module.rg.name
